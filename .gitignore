@@ -1,0 +1,11 @@
+# Keep SQL and documentation in Git; runtime data stays in Docker volumes.
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+exports/*
+!exports/.gitkeep
+*.dump
+*.backup

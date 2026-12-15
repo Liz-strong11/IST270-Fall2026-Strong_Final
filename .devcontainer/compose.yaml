@@ -1,0 +1,70 @@
+services:
+  workspace:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    init: true
+    volumes:
+      - ..:/workspaces/starlight:cached
+    # Share pgAdmin's network namespace so its port 5050 is visible from this
+    # container. Codespaces forwards ports only from the dev container, and it
+    # ignores "service:port" entries in forwardPorts, so without this pgAdmin
+    # never appears in the Ports panel.
+    network_mode: service:pgadmin
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: starlight
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    depends_on:
+      db:
+        condition: service_healthy
+      pgadmin:
+        condition: service_started
+
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: starlight
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: America/Indiana/Indianapolis
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../data:/project-data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d starlight"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    # Publish 5050 out of the compose stack. forwardPorts in devcontainer.json
+    # exposes the port on the outer codespace container, so the inner service
+    # has to publish it too; without this the tunnel registered at creation
+    # time is dead and the forwarded URL returns 502.
+    ports:
+      - "5050:5050"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: student@ist270.edu
+      PGADMIN_DEFAULT_PASSWORD: ist270db
+      PGADMIN_LISTEN_PORT: "5050"
+      PGADMIN_DISABLE_POSTFIX: "true"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "False"
+      PGADMIN_CONFIG_PROXY_X_HOST_COUNT: "1"
+      PGADMIN_CONFIG_PROXY_X_PROTO_COUNT: "1"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin-servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  pgadmin-data:

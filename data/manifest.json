@@ -1,0 +1,595 @@
+{
+  "encoding": "utf-8",
+  "null": "empty field",
+  "date_range": [
+    "2026-11-23",
+    "2027-01-03"
+  ],
+  "tables": {
+    "locations": {
+      "file": "locations.csv",
+      "description": "Theater locations and their cities.",
+      "rows": 3,
+      "primary_key": [
+        "location_id"
+      ],
+      "columns": [
+        {
+          "name": "location_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "location_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "959221f39b51a2225705c479e7127da52fc2985b0eb18f315cdd005ab566542f"
+    },
+    "auditoriums": {
+      "file": "auditoriums.csv",
+      "description": "Four screens per location; capacity is the number of fixed seats.",
+      "rows": 12,
+      "primary_key": [
+        "auditorium_id"
+      ],
+      "columns": [
+        {
+          "name": "auditorium_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "location_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "locations",
+            "column": "location_id"
+          }
+        },
+        {
+          "name": "auditorium_name",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "3511f951af3fdc20f3fd2899c39277ff4c1b1cd579fa0c0cafb71ca0b558e805"
+    },
+    "genres": {
+      "file": "genres.csv",
+      "description": "Movie genre catalog.",
+      "rows": 10,
+      "primary_key": [
+        "genre_id"
+      ],
+      "columns": [
+        {
+          "name": "genre_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "genre_name",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "a5049b12dba291795453dc3ccba18fb8615a5559a3861c831897b960057b3f69"
+    },
+    "movies": {
+      "file": "movies.csv",
+      "description": "Repertory movie catalog and scheduling details.",
+      "rows": 15,
+      "primary_key": [
+        "movie_id"
+      ],
+      "columns": [
+        {
+          "name": "movie_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "rating",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "runtime_minutes",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "release_date",
+          "type": "DATE",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "de4a1af63dd5890ef716e82af31fb4cabf67a2f607850e7a694db8ee4a96b484"
+    },
+    "movie_genres": {
+      "file": "movie_genres.csv",
+      "description": "Movie-to-genre assignments; each movie has two genres.",
+      "rows": 30,
+      "primary_key": [
+        "movie_id",
+        "genre_id"
+      ],
+      "columns": [
+        {
+          "name": "movie_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "movies",
+            "column": "movie_id"
+          }
+        },
+        {
+          "name": "genre_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "genres",
+            "column": "genre_id"
+          }
+        }
+      ],
+      "sha256": "3e0dac8e693e3bfb706319db34e077c23713324e961c6bc5865a6de804849036"
+    },
+    "seats": {
+      "file": "seats.csv",
+      "description": "Fixed seats, identified by auditorium, row, and seat number.",
+      "rows": 960,
+      "primary_key": [
+        "seat_id"
+      ],
+      "columns": [
+        {
+          "name": "seat_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "auditorium_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "auditoriums",
+            "column": "auditorium_id"
+          }
+        },
+        {
+          "name": "row_label",
+          "type": "VARCHAR(3)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "seat_number",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "26e568cf59f11bf67e12f3b76ba066aab62926e09a3d0f7b59eac4fbeb60b195"
+    },
+    "showtimes": {
+      "file": "showtimes.csv",
+      "description": "Scheduled movie performances and advertised ticket prices.",
+      "rows": 1512,
+      "primary_key": [
+        "showtime_id"
+      ],
+      "columns": [
+        {
+          "name": "showtime_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "movie_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "movies",
+            "column": "movie_id"
+          }
+        },
+        {
+          "name": "auditorium_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "auditoriums",
+            "column": "auditorium_id"
+          }
+        },
+        {
+          "name": "show_date",
+          "type": "DATE",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "start_time",
+          "type": "TIME",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "ticket_price",
+          "type": "NUMERIC(8,2)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "609bce5fa7cbc1173a442f0d12d643b656422627b123bc7c2b7e198f4a049b34"
+    },
+    "customers": {
+      "file": "customers.csv",
+      "description": "Fictional registered customers; some have no purchases.",
+      "rows": 6000,
+      "primary_key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(60)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(60)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(160)",
+          "nullable": true,
+          "identity": false
+        },
+        {
+          "name": "join_date",
+          "type": "DATE",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "loyalty_tier",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "320eaf0b16ea6a74ecba097771ac7dd9a0b642962d658739d5e4b673587e34e2"
+    },
+    "employees": {
+      "file": "employees.csv",
+      "description": "Fictional employees and their theater assignments.",
+      "rows": 15,
+      "primary_key": [
+        "employee_id"
+      ],
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "location_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "locations",
+            "column": "location_id"
+          }
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(60)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(60)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "5ed5ea10e063bfc3a7a32fb45402f110ccc6e48078c4b8c1450ae7032be6fc63"
+    },
+    "tickets": {
+      "file": "tickets.csv",
+      "description": "Individual tickets sold, with the seat, showtime, buyer if known, and historical price.",
+      "rows": 60456,
+      "primary_key": [
+        "ticket_id"
+      ],
+      "columns": [
+        {
+          "name": "ticket_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "showtime_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "showtimes",
+            "column": "showtime_id"
+          }
+        },
+        {
+          "name": "seat_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "seats",
+            "column": "seat_id"
+          }
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "identity": false,
+          "references": {
+            "table": "customers",
+            "column": "customer_id"
+          }
+        },
+        {
+          "name": "price_paid",
+          "type": "NUMERIC(8,2)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "purchased_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "969aa8b167c5cb432ca09764ebcf1c63096eb930d67151813693d68e36b537ec"
+    },
+    "concession_items": {
+      "file": "concession_items.csv",
+      "description": "Concession catalog, current prices, and stock snapshots.",
+      "rows": 10,
+      "primary_key": [
+        "item_id"
+      ],
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "item_name",
+          "type": "VARCHAR(80)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "price",
+          "type": "NUMERIC(8,2)",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "stock_quantity",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "7e5fba405a0d2554d65ba288f999e925581b84eed7d11da70b8a5050bc379060"
+    },
+    "sales": {
+      "file": "sales.csv",
+      "description": "Concession transactions; customers and employees may be missing for guests/unattributed sales.",
+      "rows": 6000,
+      "primary_key": [
+        "sale_id"
+      ],
+      "columns": [
+        {
+          "name": "sale_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "identity": false,
+          "references": {
+            "table": "customers",
+            "column": "customer_id"
+          }
+        },
+        {
+          "name": "employee_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "identity": false,
+          "references": {
+            "table": "employees",
+            "column": "employee_id"
+          }
+        },
+        {
+          "name": "sold_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "d57ce32470506b5c749d741feb9f7ec75234a40ddf78af9d085d15d10077af27"
+    },
+    "sale_items": {
+      "file": "sale_items.csv",
+      "description": "Items within concession transactions, quantities, and historical unit prices.",
+      "rows": 18000,
+      "primary_key": [
+        "sale_id",
+        "item_id"
+      ],
+      "columns": [
+        {
+          "name": "sale_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "sales",
+            "column": "sale_id"
+          }
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false,
+          "references": {
+            "table": "concession_items",
+            "column": "item_id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "nullable": false,
+          "identity": false
+        },
+        {
+          "name": "unit_price",
+          "type": "NUMERIC(8,2)",
+          "nullable": false,
+          "identity": false
+        }
+      ],
+      "sha256": "c4cb9c1479bd56877e9b041dfcc2993577bfb0e45852b8727cbf957896522b11"
+    }
+  },
+  "combined": {
+    "file": "starlight_all_data.csv",
+    "rows": 93023,
+    "columns": [
+      "record_type",
+      "location_id",
+      "location_name",
+      "city",
+      "auditorium_id",
+      "auditorium_name",
+      "capacity",
+      "genre_id",
+      "genre_name",
+      "movie_id",
+      "title",
+      "rating",
+      "runtime_minutes",
+      "release_date",
+      "seat_id",
+      "row_label",
+      "seat_number",
+      "showtime_id",
+      "show_date",
+      "start_time",
+      "ticket_price",
+      "customer_id",
+      "first_name",
+      "last_name",
+      "email",
+      "join_date",
+      "loyalty_tier",
+      "employee_id",
+      "role",
+      "ticket_id",
+      "price_paid",
+      "purchased_at",
+      "item_id",
+      "item_name",
+      "category",
+      "price",
+      "stock_quantity",
+      "sale_id",
+      "sold_at",
+      "quantity",
+      "unit_price"
+    ],
+    "sha256": "46853c1c626023cd92fc55c4d697c6d97deefb109fda3d117004a4e2821519e5"
+  }
+}

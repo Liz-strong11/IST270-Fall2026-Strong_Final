@@ -1,0 +1,6 @@
+-- IST 270 Final Project — Part 1
+-- Student: YOUR NAME
+-- Use the supplied CSV files to populate your tables with SQL.
+-- Keep the supplied IDs, historical prices, and blank-as-NULL convention.
+-- Read docs/POPULATING_WITH_SQL.md before writing your script.
+-- Your SQL goes below.

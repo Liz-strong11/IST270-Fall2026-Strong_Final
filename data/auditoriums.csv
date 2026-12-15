@@ -1,0 +1,13 @@
+auditorium_id,location_id,auditorium_name,capacity
+1,1,Screen 1,80
+2,1,Screen 2,80
+3,1,Screen 3,80
+4,1,Screen 4,80
+5,2,Screen 1,80
+6,2,Screen 2,80
+7,2,Screen 3,80
+8,2,Screen 4,80
+9,3,Screen 1,80
+10,3,Screen 2,80
+11,3,Screen 3,80
+12,3,Screen 4,80

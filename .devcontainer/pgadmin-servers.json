@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Starlight Cinemas \u2014 Final Project",
+      "Group": "IST 270",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "starlight",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "Comment": "Student project database. Password: postgres."
+    }
+  }
+}

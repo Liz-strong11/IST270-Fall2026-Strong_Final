@@ -1,0 +1,11 @@
+item_id,item_name,category,price,stock_quantity
+1,Small popcorn,Popcorn,5.00,1000
+2,Large popcorn,Popcorn,8.00,1000
+3,Small soda,Drink,4.00,1000
+4,Large soda,Drink,6.00,1000
+5,Bottled water,Drink,3.00,1000
+6,Chocolate bites,Candy,4.50,1000
+7,Fruit chews,Candy,4.00,1000
+8,Nachos,Snack,7.00,1000
+9,Pretzel,Snack,5.50,1000
+10,Popcorn and soda combo,Combo,10.00,1000

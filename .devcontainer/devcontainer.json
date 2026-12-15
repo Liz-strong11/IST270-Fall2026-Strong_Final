@@ -1,0 +1,48 @@
+{
+  "name": "IST 270 Final Project \u2014 PostgreSQL + pgAdmin",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/starlight",
+  "runServices": [
+    "workspace",
+    "db",
+    "pgadmin"
+  ],
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode",
+  "forwardPorts": [
+    5050
+  ],
+  "portsAttributes": {
+    "5050": {
+      "label": "pgAdmin 4",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+  "remoteEnv": {
+    "PGHOST": "db",
+    "PGPORT": "5432",
+    "PGDATABASE": "starlight",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash scripts/check-environment.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-ossdata.vscode-pgsql"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "files.associations": {
+          "*.sql": "sql"
+        },
+        "pgsql.enableNativeBackend": false
+      }
+    }
+  }
+}

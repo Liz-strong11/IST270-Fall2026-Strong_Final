@@ -1,0 +1,16 @@
+employee_id,location_id,first_name,last_name,role
+1,1,Staff1,Location1,Manager
+2,1,Staff2,Location1,Box Office
+3,1,Staff3,Location1,Concessions
+4,1,Staff4,Location1,Projectionist
+5,1,Staff5,Location1,Usher
+6,2,Staff1,Location2,Manager
+7,2,Staff2,Location2,Box Office
+8,2,Staff3,Location2,Concessions
+9,2,Staff4,Location2,Projectionist
+10,2,Staff5,Location2,Usher
+11,3,Staff1,Location3,Manager
+12,3,Staff2,Location3,Box Office
+13,3,Staff3,Location3,Concessions
+14,3,Staff4,Location3,Projectionist
+15,3,Staff5,Location3,Usher

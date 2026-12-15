@@ -1,0 +1,16 @@
+movie_id,title,rating,runtime_minutes,release_date
+1,Dune: Part Two,PG-13,166,2024-03-01
+2,Inside Out 2,PG,96,2024-06-14
+3,The Wild Robot,PG,102,2024-09-27
+4,Wicked,PG,160,2024-11-22
+5,Moana 2,PG,100,2024-11-27
+6,Interstellar,PG-13,169,2014-11-07
+7,Arrival,PG-13,116,2016-11-11
+8,Knives Out,PG-13,130,2019-11-27
+9,The Incredibles,PG,115,2004-11-05
+10,Toy Story,G,81,1995-11-22
+11,The Princess Bride,PG,98,1987-09-25
+12,Jurassic Park,PG-13,127,1993-06-11
+13,Hidden Figures,PG,127,2017-01-06
+14,The Martian,PG-13,144,2015-10-02
+15,Spider-Man: Into the Spider-Verse,PG,117,2018-12-14

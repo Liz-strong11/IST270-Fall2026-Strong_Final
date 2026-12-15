@@ -1,0 +1,6 @@
+-- IST 270 Final Project — Part 1
+-- Student: YOUR NAME
+-- Show table counts, both views, your reusable object, and a rejected constraint test.
+-- Verify capacity/seat counts, ticket-seat auditorium agreement,
+-- non-overlapping showtimes, and at least one item per concession sale.
+-- Your SQL goes below.

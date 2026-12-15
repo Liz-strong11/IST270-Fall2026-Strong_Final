@@ -1,0 +1,6 @@
+-- IST 270 Final Project — Part 1
+-- Student: YOUR NAME
+-- Create the 13 tables from the instructor-supplied design.
+-- Include constraints, two reporting views, and one additional reusable object.
+-- Write reset statements only for your dedicated project database.
+-- Your SQL goes below.
