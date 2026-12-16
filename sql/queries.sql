@@ -25,7 +25,6 @@ ORDER BY s.start_time, s.showtime_id;
 
 
 -- 2. Show daily ticket revenue for December 2026, ordered by show date.
--- Revenue is attributed to the show date, not the purchase timestamp.
 SELECT
     s.show_date,
     COALESCE(SUM(t.price_paid), 0) AS daily_ticket_revenue
@@ -38,7 +37,6 @@ ORDER BY s.show_date;
 
 
 -- 3. Show the three most attended showtimes by tickets sold.
--- Include movie titles and use showtime_id to break ties.
 SELECT
     s.showtime_id,
     m.title,
@@ -67,7 +65,6 @@ ORDER BY total_ticket_revenue DESC, m.movie_id;
 
 
 -- 5. List customers whose total ticket spending is above the average total ticket spending
--- of customers who have purchased at least one ticket. Exclude guest tickets from that average.
 WITH customer_ticket_totals AS (
     SELECT
         c.customer_id,
@@ -101,7 +98,6 @@ ORDER BY ctt.total_ticket_spend DESC, ctt.customer_id;
 
 
 -- 6. Using a Common Table Expression, compute total ticket and concession spending
--- per registered customer and show the top five. Use customer_id to break ties.
 WITH ticket_spend AS (
     SELECT
         customer_id,
@@ -144,7 +140,6 @@ LIMIT 5;
 
 
 -- 7. Rank movies by ticket revenue within each genre using RANK().
--- A movie with multiple genres participates in each genre ranking.
 SELECT
     g.genre_id,
     g.genre_name,
@@ -165,7 +160,6 @@ ORDER BY g.genre_name, genre_rank, m.title;
 
 
 -- 8. Show daily ticket revenue and its running total for December 2026, ordered by show date.
--- Include dates with ticket revenue; do not include other months.
 WITH daily_rev AS (
     SELECT
         s.show_date,
@@ -205,7 +199,6 @@ ORDER BY c.customer_id;
 
 
 -- 10. List every showtime and any matching ticket customer_id, including showtimes with no tickets.
--- A guest ticket has a NULL customer_id; include ticket_id so it can be distinguished from an unsold showtime.
 SELECT
     s.showtime_id,
     s.show_date,
@@ -220,7 +213,6 @@ ORDER BY s.showtime_id, t.ticket_id;
 
 
 -- 11. Reconcile registered customers and concession sales, including customers with no sales
--- and guest sales with no registered customer. Show customer_id and sale_id.
 SELECT
     c.customer_id,
     c.first_name,
@@ -233,8 +225,6 @@ ORDER BY c.customer_id NULLS LAST, sa.sale_id NULLS LAST;
 
 
 -- 12. Classify each showtime by occupancy:
--- Empty = 0 tickets; Low = more than 0 but below 40%; Moderate = 40% to below 75%;
--- High = 75% to below 100%; Sold Out = 100%. Show tickets sold and capacity.
 SELECT
     s.showtime_id,
     s.show_date,
@@ -258,7 +248,6 @@ ORDER BY s.showtime_id;
 
 
 -- 13. Find customers whose email uses gmail.com or whose last name starts with J.
--- Match without regard to letter case and handle missing emails.
 SELECT
     customer_id,
     first_name,
@@ -271,7 +260,6 @@ ORDER BY customer_id;
 
 
 -- 14. Count weekday versus weekend showtimes in December 2026 using EXTRACT(DOW FROM show_date).
--- Saturday and Sunday are weekend days.
 SELECT
     CASE
         WHEN EXTRACT(DOW FROM show_date) IN (0, 6) THEN 'Weekend'
@@ -290,9 +278,6 @@ ORDER BY day_type;
 
 
 -- 15. Increase ticket_price by 10% for weekend showtimes in December 2026, rounding to two decimal places.
--- Preview the affected rows, perform the UPDATE with a WHERE clause inside a transaction,
--- verify the changed rows, and ROLLBACK to preserve the original data.
--- Historical tickets.price_paid must remain unchanged.
 
 -- Step 15a: Preview affected showtimes
 SELECT
